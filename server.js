@@ -1,0 +1,1 @@
+import 'dotenv/config';import {createServer} from 'vite';import http from 'node:http';import handler from './api/index.js';const vite=await createServer({server:{middlewareMode:true},appType:'spa'});http.createServer((req,res)=>{if(req.url.split('?')[0]==='/api/index')return handler(req,res);vite.middlewares(req,res)}).listen(3000,()=>console.log('http://localhost:3000'));
